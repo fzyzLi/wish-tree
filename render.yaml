@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: wish-tree
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: WISH_PROXY
+        value: "1"

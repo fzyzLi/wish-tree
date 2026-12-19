@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1b16">
+  <title>{{TITLE}}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!--seo-->
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="/" aria-label="冬日心愿首页"><span class="brand-icon" aria-hidden="true">✦</span><span>冬日心愿</span></a>
+      <nav aria-label="账号与活动" id="nav"></nav>
+    </header>
+    <main>
+      <div id="problem" class="problem" hidden></div>
+      <div class="layout" id="layout" aria-busy="true">
+        <section class="scene" aria-label="祝福挂饰">
+          <canvas id="art" width="900" height="930" aria-hidden="true"></canvas>
+          <img id="custom-art" alt="活动主图" hidden>
+          <div id="marks"></div>
+          <div class="scene-label"><span class="presence"></span><span id="mark-count"></span></div>
+        </section>
+        <section class="card" aria-labelledby="room-title">
+          <p class="kicker"><span aria-hidden="true">✦</span> <span id="occasion"></span></p>
+          <h1 id="room-title"></h1>
+          <p id="intro" class="intro"></p>
+          <div class="divider"></div>
+          <div class="count-heading"><span id="status-dot"></span><span id="count-label"></span></div>
+          <div class="clock" id="clock" aria-label="距离开放的时间">
+            <div><strong id="days">00</strong><span>天</span></div>
+            <div><strong id="hours">00</strong><span>时</span></div>
+            <div><strong id="minutes">00</strong><span>分</span></div>
+            <div><strong id="seconds">00</strong><span>秒</span></div>
+          </div>
+          <p id="opens" class="opens"></p>
+          <div id="actions" class="actions"></div>
+          <p id="context" class="context"></p>
+        </section>
+      </div>
+      <p id="notice" class="notice" role="status" hidden></p>
+    </main>
+    <footer><a href="/">冬日心愿</a></footer>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" id="close-dialog" class="close" aria-label="关闭">×</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <template id="settings-template">
+    <form id="settings">
+      <label>活动标题<input name="title" required maxlength="36"></label>
+      <label>活动介绍<textarea name="intro" maxlength="150" rows="2" placeholder="写给收到邀请的人"></textarea></label>
+      <label>开放时间（北京时间）<input type="datetime-local" name="opens" required step="1"></label>
+      <label>主图主题<select name="theme"><option value="tree">圣诞树</option><option value="gift">礼物盒</option><option value="stars">星空</option><option value="mail">信箱</option><option value="custom">自定义图片</option></select></label>
+      <div class="color-fields"><label>点缀颜色<input type="color" name="accent"></label><label>背景颜色<input type="color" name="background"></label></div>
+      <label id="image-field" hidden>上传主图<input type="file" name="image" accept="image/png,image/jpeg,image/webp"><small>PNG、JPEG 或 WebP，最大 2 MB</small></label>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="button primary" type="submit">保存活动</button>
+    </form>
+  </template>
+</body>
+</html>
